@@ -64,23 +64,24 @@ Same predictor pool as the linear model; CatBoost is a nonlinear tree estimator,
 │   ├── 00_corr_leads.py           # teleconnection correlation maps (predictand vs fields, leads 0–3)
 │   ├── 01_make_predictor_index.py # predictor-pool construction (shared with the linear model)
 │   └── 02_forecast_catboost.py    # CatBoost tercile probabilistic forecast (EC_day | EW_day)
-├── data/                          # input data (not included — see data/README.md)
+├── data/                          # processed index files INCLUDED (see data/README.md)
 ├── requirements.txt
 └── README.md
 ```
 
 ## Data
 
-Raw datasets are **not included** (size / licensing). Place inputs under `./data/` (or set the path at the top of each script). Required inputs include the ERA5-based EC/EW index, ERA5 monthly fields, the screened predictor pool (`predictor_accepted_era5.npz`), and the **per-member C3S forecast predictor table** for the ensemble forecast. See `data/README.md`.
+The small **processed index files** that the scripts read are **included under `./data/`** (see `data/README.md`); the raw gridded fields are not distributed. They are the EC/EW predictand index, the screened predictor pool (`predictor_accepted_era5.npz`), and the C3S multi-model ensemble of the L0 predictors (full ensemble + MME). Sources: ERA5 & C3S — Copernicus CDS.
 
 ## Usage
 
 ```bash
 pip install -r requirements.txt
-# place inputs under ./data  (see data/README.md)
-python src/00_corr_leads.py
-python src/01_make_predictor_index.py
-python src/02_forecast_catboost.py EC_day   # EC_day | EW_day
+# the processed index files are already in ./data (see data/README.md)
+python src/02_forecast_catboost.py EC_day   # EC/EW tercile forecast (runs out-of-the-box; EC_day | EW_day)
+# rebuilding the predictor pool below additionally needs the raw ERA5 fields (not distributed):
+# python src/00_corr_leads.py
+# python src/01_make_predictor_index.py
 ```
 
 ## References
